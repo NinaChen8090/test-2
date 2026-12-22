@@ -89,7 +89,14 @@ body {
 .rows li:last-child { border-bottom: 1px solid var(--line); }
 .rows + p { margin-top: 1rem; }
 .card-grid, .reels-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.3rem, 3.5vw, 2.5rem); }
-.reels-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; list-style: none; }
+.reels-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); padding: 0; list-style: none; }
+.reels-grid .instagram-media {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+.reels-grid blockquote.instagram-media { padding: 1.5rem; text-align: center; }
 .card { background: var(--paper); border: 1px solid var(--line); }
 .card > div { padding: clamp(.9rem, 2.3vw, 1.65rem); }
 .card figcaption { padding-inline: clamp(.9rem, 2.3vw, 1.65rem); }
@@ -152,16 +159,24 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(.65rem, 2vw, 1.15rem);
 }
-#wall-repair .direction-gallery img { aspect-ratio: 4 / 3; object-fit: contain; }
+:is(#wall-repair, #partial-remodel) .direction-gallery img { aspect-ratio: 1 / 1; object-fit: cover; }
+#partial-remodel .direction-gallery img { object-position: center top; }
 @media (min-width: 768px) {
-  #wall-repair .two-up { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  #wall-repair .direction-gallery { contain: size; }
+  #wall-repair .two-up { grid-template-columns: minmax(0, 6.8fr) minmax(0, 5.2fr); }
+  #wall-repair .direction-gallery { container-type: size; }
+  #wall-repair .direction-gallery figcaption { margin-top: .3rem; }
   #wall-repair .direction-gallery-photos {
-    height: 100%;
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+    --photo-gap: .65rem;
+    --caption-space: 1.65rem;
+    --photo-size: min(
+      11rem,
+      calc((100cqw - var(--photo-gap)) / 2),
+      calc((100cqh - var(--photo-gap) - 2 * var(--caption-space)) / 2)
+    );
+    grid-template-columns: repeat(2, var(--photo-size));
+    gap: var(--photo-gap);
+    justify-content: center;
   }
-  #wall-repair figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-  #wall-repair .direction-gallery img { height: 100%; min-height: 0; }
 }
 .topic-rows { margin-top: 1rem; }
 .demo-actions { padding-block: 1.2rem; }
