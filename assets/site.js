@@ -40,6 +40,25 @@ if (projectDropdowns.length) {
   });
 }
 
+const backToTop = document.querySelector('.back-to-top');
+if (backToTop) {
+  const mobileViewport = matchMedia('(max-width: 767px)');
+  const updateVisibility = () => {
+    backToTop.hidden = !mobileViewport.matches || window.scrollY < 300;
+  };
+  window.addEventListener('scroll', updateVisibility, { passive: true });
+  window.addEventListener('pageshow', updateVisibility);
+  mobileViewport.addEventListener('change', updateVisibility);
+  backToTop.addEventListener('click', () => {
+    document.querySelector('.site-header .wordmark').focus({ preventScroll: true });
+    window.scrollTo({
+      top: 0,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  });
+  updateVisibility();
+}
+
 const copyButton = document.querySelector('#copy-inquiry');
 if (copyButton) {
   const sample = document.querySelector('[data-inquiry]');
